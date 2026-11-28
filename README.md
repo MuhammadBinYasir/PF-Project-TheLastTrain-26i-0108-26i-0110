@@ -2,7 +2,6 @@
 
 CS-1002: Programming Fundamentals (AI & DS)
 
-<<<<<<< HEAD
 A deterministic, text-based rescue game in C++. The player explores a 5-floor, 20-room building to rescue an injured passenger and a stranded cat, find the clue digits for the security cabinet, repair Lift 2, and board the last train before Energy or Time runs out.
 
 ## Architecture Overview

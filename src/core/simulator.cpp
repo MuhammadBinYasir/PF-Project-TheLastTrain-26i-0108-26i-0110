@@ -196,7 +196,15 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
             currentRoom = targetRoom;
             return true;
         }
+        if (outConnType == CONN_LOCKED_DOOR)
+            cout << "\033[31mYou need the Master Key (<) to cross this door.\033[0m" << endl;
+        else if (lift2Operational)
+            cout << "\033[31mCollect the Lift Pass in F3-R4 to ride Lift 2.\033[0m" << endl;
+        else
+            cout << "\033[31mLift 2 needs an Emergency Card ($) with a trip remaining.\033[0m" << endl;
     }
+    else
+        cout << "\033[31mNo direct route to that room. Choose 6 to check the map.\033[0m" << endl;
     return false;
 }
 
@@ -849,10 +857,6 @@ void runSimulation(int &playerFloor, int &playerRoom,
                     cout << endl
                          << "\033[32m-> MOVED! You are Now at F" << playerFloor << "-R" << playerRoom << ". \033[0m" << endl
                          << endl;
-                }
-                else
-                {
-                    cout << "\033[31mInvalid Input. You cannot Move to that room!.\033[0m" << endl;
                 }
 
                 break;

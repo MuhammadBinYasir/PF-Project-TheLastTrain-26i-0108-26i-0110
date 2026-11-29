@@ -196,7 +196,15 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
             currentRoom = targetRoom;
             return true;
         }
+        if (outConnType == CONN_LOCKED_DOOR)
+            cout << "\033[31mYou need the Master Key (<) to cross this door.\033[0m" << endl;
+        else if (lift2Operational)
+            cout << "\033[31mCollect the Lift Pass in F3-R4 to ride Lift 2.\033[0m" << endl;
+        else
+            cout << "\033[31mLift 2 needs an Emergency Card ($) with a trip remaining.\033[0m" << endl;
     }
+    else
+        cout << "\033[31mNo direct route to that room. Check the map above for a connected room.\033[0m" << endl;
     return false;
 }
 
@@ -714,9 +722,9 @@ void runSimulation(int &playerFloor, int &playerRoom,
             printBorder();
             printBoxLine("CONTROLS", heading);
             printBoxLine("1  Move to a connected room           5  Show location, resources and inventory", normal);
-            printBoxLine("2  Inspect the room and find clues    6  Show the building map", normal);
-            printBoxLine("3  Collect an item by its symbol      7  Show the objectives checklist", normal);
-            printBoxLine("4  Use an item or interact            8  Save your progress", normal);
+            printBoxLine("2  Inspect the room and find clues    6  Show the objectives checklist", normal);
+            printBoxLine("3  Collect an item by its symbol      7  Save your progress", normal);
+            printBoxLine("4  Use an item or interact", normal);
             printBoxLine("0  Return to the main menu            Save first if you want to resume later.", normal);
 
             printBorder();
@@ -772,25 +780,16 @@ void runSimulation(int &playerFloor, int &playerRoom,
 
             printBorder();
 
-            cout << "\033[30;43m" << setw(BOX_WIDTH) << ' ' << " |\033[0m" << endl;
-            cout << "\033[30;43m"
-                 << "| " << left << setw(BOX_WIDTH - 2)
-                 << "What actions you can perform:"
-                 << " |\033[0m" << endl;
-            cout << "\033[30;43m" << setw(BOX_WIDTH) << ' ' << " |\033[0m" << endl;
-            printBoxLine("");
-
-            cout << endl;
+            printBoxLine("BUILDING MAP   |   You are in F" + to_string(playerFloor)
+                         + "-R" + to_string(playerRoom), "\033[30;43m");
+            renderAsciiBuilding(playerFloor, playerRoom, roomEntities, entityCounts);
+            printBorder();
+            printBoxLine("ACTIONS", "\033[30;43m");
             printBoxLine("1. Move                      5. Show current state");
-            cout << endl;
-            printBoxLine("2. Inspect room              6. Show map");
-            cout << endl;
-            printBoxLine("3. Collect item              7. Show objectives");
-            cout << endl;
-            printBoxLine("4. Use item / interact       8. Save game");
-            cout << endl;
+            printBoxLine("2. Inspect room              6. Show objectives");
+            printBoxLine("3. Collect item              7. Save game");
+            printBoxLine("4. Use item / interact");
             printBoxLine("0. Return to main menu");
-
             printBorder();
 
             int in;
@@ -800,7 +799,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 cin >> in;
                 if (cin.fail() && cin.eof())
                     return;
-                if (cin.fail() || in < 0 || in > 8)
+                if (cin.fail() || in < 0 || in > 7)
                 {
                     cin.clear();
                     cin.ignore(10000, '\n');
@@ -849,10 +848,6 @@ void runSimulation(int &playerFloor, int &playerRoom,
                     cout << endl
                          << "\033[32m-> MOVED! You are Now at F" << playerFloor << "-R" << playerRoom << ". \033[0m" << endl
                          << endl;
-                }
-                else
-                {
-                    cout << "\033[31mInvalid Input. You cannot Move to that room!.\033[0m" << endl;
                 }
 
                 break;
@@ -959,13 +954,10 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
                 break;
             case 6:
-                renderAsciiBuilding(playerFloor, playerRoom, roomEntities, entityCounts);
-                break;
-            case 7:
                 renderObjectivesChecklist(objectives);
                 break;
 
-            case 8:
+            case 7:
             {
                 if (saveGameStateToFile("out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts))
                 {

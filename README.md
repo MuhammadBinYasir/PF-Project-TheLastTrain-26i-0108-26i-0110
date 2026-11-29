@@ -2,7 +2,6 @@
 
 CS-1002: Programming Fundamentals (AI & DS)
 
-<<<<<<< HEAD
 A deterministic, text-based rescue game in C++. The player explores a 5-floor, 20-room building to rescue an injured passenger and a stranded cat, find the clue digits for the security cabinet, repair Lift 2, and board the last train before Energy or Time runs out.
 
 ## Architecture Overview
@@ -44,7 +43,7 @@ Step by step:
    - `2` Inspect the room (discovers clue digits).
    - `3` Collect an item by its symbol, e.g. `<` for the Master Key.
    - `4` Use an item by its symbol, e.g. `%` at F4-R1. At F5-R1, use `^` and type the cabinet code.
-   - `5` Show status, `6` Show map, `7` Show objectives, `8` Save game, `0` Return to main menu.
+   - `5` Show status, `6` Show objectives, `7` Save game, `0` Return to main menu.
 5. After each action, enter `-1` to continue.
 6. When you win or lose, the result screen is shown and `out/game_summary.txt` is written.
 

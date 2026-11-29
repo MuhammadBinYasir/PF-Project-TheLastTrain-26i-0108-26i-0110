@@ -243,6 +243,9 @@ bool loadGameStateFromFile(const char *filename,
                             continue;
                         if (savedItemCount >= MAX_INVENTORY_CAPACITY || carriedSymbols.find(value[i]) == string::npos)
                             return false;
+                        for (int j = 0; j < savedItemCount; j++)
+                            if (savedInventory[j] == value[i])
+                                return false;
                         savedInventory[savedItemCount++] = value[i];
                     }
                 }
@@ -304,6 +307,8 @@ bool loadGameStateFromFile(const char *filename,
     for (int i = 0; i < NUM_OBJECTIVES; i++)
         if (!objectiveSeen[i])
             return false;
+    if (savedObjectives[OBJ_MISSION_WON] || savedObjectives[OBJ_MISSION_FAILED])
+        return false;
 
     // Update the game only after the entire save has passed validation.
     playerFloor = savedFloor;

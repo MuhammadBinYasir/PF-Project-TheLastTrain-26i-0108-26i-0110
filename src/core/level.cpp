@@ -1,5 +1,6 @@
 #include <iostream>
 #include "level.h"
+#include "physics.h"
 #include "util.h"
 #include <fstream>
 #include <string>
@@ -349,15 +350,18 @@ bool loadInitialState(const char *filename,
 }
 
 bool validateStartingRoom(int startFloor, int startRoom,
-                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
+                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
+                          const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount)
 {
     if (startFloor < 1 || startFloor > NUM_FLOORS || startRoom < 1 || startRoom > ROOMS_PER_FLOOR)
     {
         return false;
     }
 
-    if ((startFloor == 3 && (startRoom == 2 || startRoom == 3 || startRoom == 4))){
-        cout << "\033[31m->You will get stuck in an unescapeable room.\033[0m" << endl;
+    if (startFloor == 3 && startRoom >= 2 &&
+        !hasItem(inventory, inventoryCount, ENT_MASTER_KEY))
+    {
+        cout << "\033[31mYou need the Master Key to start in that room.\033[0m" << endl;
         return false;
     }
 

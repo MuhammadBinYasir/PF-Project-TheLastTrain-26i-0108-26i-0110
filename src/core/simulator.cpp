@@ -643,7 +643,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                      << "\033[32m-> Game initialization Successfully!\033[0m" << endl
                      << endl;
             }
-            if (playerFloor != 0 && !validateStartingRoom(playerFloor, playerRoom, horizontalConn))
+            if (playerFloor != 0 && !validateStartingRoom(playerFloor, playerRoom, horizontalConn, inventory, inventoryCount))
             {
                 cout << "Invalid starting room in initial-state.txt." << endl;
                 continue;
@@ -675,7 +675,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                     continue;
                 }
 
-                if (validateStartingRoom(floor, room, horizontalConn))
+                if (validateStartingRoom(floor, room, horizontalConn, inventory, inventoryCount))
                 {
                     playerFloor = floor;
                     playerRoom = room;

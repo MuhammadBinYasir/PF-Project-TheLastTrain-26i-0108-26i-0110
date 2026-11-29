@@ -15,8 +15,11 @@ bool loadInitialState(const char* filename,
                       char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                       bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft);
 
+// Added Invenory and Inventory Count to make sure user has Master Key While Accessing the Locked Room (@MuhammadBinYasir)
+                      
 bool validateStartingRoom(int startFloor, int startRoom,
-                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]);
+                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
+                          const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount);
 
 const char* getEntityName(char entitySymbol);
 

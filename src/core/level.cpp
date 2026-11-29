@@ -356,6 +356,11 @@ bool validateStartingRoom(int startFloor, int startRoom,
         return false;
     }
 
+    if ((startFloor == 3 && (startRoom == 2 || startRoom == 3 || startRoom == 4))){
+        cout << "\033[31m->You will get stuck in an unescapeable room.\033[0m" << endl;
+        return false;
+    }
+
     int f = startFloor - 1;
     int r = startRoom - 1;
 
